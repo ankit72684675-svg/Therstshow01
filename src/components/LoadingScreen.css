@@ -1,0 +1,140 @@
+@import url("https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@700&display=swap");
+
+.ls-root {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: #000000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 1;
+  transition: opacity 500ms cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
+}
+
+.ls-root.is-exiting {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Logo + word as one centered group */
+.ls-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.ls-logo {
+  display: block;
+  width: 240px;
+  height: auto;
+  object-fit: contain;
+  transform-origin: center center;
+  will-change: transform;
+  user-select: none;
+  animation: ls-jump-zoom 5s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+@keyframes ls-jump-zoom {
+  0%, 100% { transform: translateY(0) scale(1); }
+  25% { transform: translateY(-8px) scale(1.04); }
+  50% { transform: translateY(0) scale(1.08); }
+  75% { transform: translateY(-4px) scale(1.04); }
+}
+
+/* Fixed-size mask = no layout shift between words */
+.ls-word-mask {
+  height: 1.2em;
+  font-size: 48px;
+  line-height: 1.2;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ls-word {
+  display: block;
+  font-family: "Anton", "Oswald", Impact, "Arial Narrow", sans-serif;
+  font-weight: 800;
+  font-size: 1em;
+  line-height: 1.2;
+  letter-spacing: 2px;
+  padding-left: 2px; /* balances trailing letter-spacing so text is truly centered */
+  text-transform: uppercase;
+  color: #ffd700;
+  white-space: nowrap;
+  will-change: transform, opacity;
+  animation-name: ls-word-in-out;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  animation-fill-mode: both;
+}
+
+/* Last word stays until the overlay fades out */
+.ls-word--last {
+  animation-name: ls-word-in-hold;
+}
+
+@keyframes ls-word-in-out {
+  0%   { transform: translateY(105%);  opacity: 0; }
+  30%  { transform: translateY(0);     opacity: 1; }
+  78%  { transform: translateY(0);     opacity: 1; }
+  100% { transform: translateY(-105%); opacity: 0; }
+}
+
+@keyframes ls-word-in-hold {
+  0%   { transform: translateY(105%); opacity: 0; }
+  30%  { transform: translateY(0);    opacity: 1; }
+  100% { transform: translateY(0);    opacity: 1; }
+}
+
+/* Bottom indicator */
+.ls-footer {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-family: "Oswald", "Anton", Arial, sans-serif;
+  font-size: 12px;
+  letter-spacing: 3px;
+  color: #d4d4d4;
+  white-space: nowrap;
+}
+
+.ls-percent {
+  display: inline-block;
+  min-width: 4ch;
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+  .ls-word-mask { font-size: 40px; }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .ls-logo { width: 170px; }
+  .ls-word-mask { font-size: 30px; }
+}
+
+/* Reduced motion: no zoom, no sliding, gentle fades only */
+@media (prefers-reduced-motion: reduce) {
+  .ls-logo { animation: none; }
+  .ls-word { animation-name: ls-word-fade; }
+  .ls-word--last { animation-name: ls-word-fade-hold; }
+
+  @keyframes ls-word-fade {
+    0%   { opacity: 0; }
+    25%  { opacity: 1; }
+    80%  { opacity: 1; }
+    100% { opacity: 0; }
+  }
+  @keyframes ls-word-fade-hold {
+    0%   { opacity: 0; }
+    25%  { opacity: 1; }
+    100% { opacity: 1; }
+  }
+}
